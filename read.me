@@ -1,0 +1,96 @@
+# Lab 5 — UART Hello World
+
+A basic UART communication project using the **STM32F411CEU6** microcontroller and **USART1** peripheral.
+
+This lab demonstrates how to configure UART communication, transmit data from an STM32 microcontroller, and receive serial output on a PC using a USB-to-UART converter.
+
+## Hardware
+
+| Component | Description |
+|---|---|
+| Microcontroller | STM32F411CEU6 |
+| Development Board | STM32F411CEU6 (Black Pill) |
+| Programmer / Debugger | ST-LINK V2 |
+| USB-to-UART Converter | CP2102 |
+| Development Environment | STM32CubeIDE |
+| Operating System | Ubuntu Linux |
+
+## Communication Configuration
+
+| Parameter | Configuration |
+|---|---|
+| UART Peripheral | USART1 |
+| Baud Rate | 115200 |
+| Data Bits | 8 |
+| Parity | None |
+| Stop Bits | 1 |
+| Mode | Asynchronous |
+| Flow Control | None |
+
+## Pin Configuration
+
+### USART1
+
+| STM32 Pin | Function | Connection |
+|---|---|---|
+| PA9 | USART1_TX | CP2102 RXD |
+| PA10 | USART1_RX | CP2102 TXD |
+| GND | Ground | CP2102 GND |
+
+**Note:** The TX and RX signals must be connected crosswise. The CP2102 uses 3.3V logic levels.
+
+### ST-LINK V2 — SWD
+
+| ST-LINK Pin | STM32 Pin |
+|---|---|
+| SWDIO | PA13 |
+| SWCLK | PA14 |
+| GND | GND |
+
+## Project Structure
+
+```text
+Lab5_UART_HelloWorld/
+├── Core/
+│   ├── Inc/
+│   └── Src/
+├── Drivers/
+├── .settings/
+├── Lab5_UART_HelloWorld.ioc
+├── STM32F411CEUX_FLASH.ld
+├── STM32F411CEUX_RAM.ld
+├── .project
+├── .cproject
+└── README.md
+```
+
+## How It Works
+
+1. Initialize the STM32 system and peripherals.
+2. Configure USART1 for 115200 baud, 8-N-1 communication.
+3. Transmit a greeting message through USART1.
+4. Receive the serial data on the PC through the CP2102 USB-to-UART converter.
+5. Display the received message using a serial terminal.
+
+## Expected Output
+
+```text
+Hello from STM32!
+```
+
+The message is transmitted repeatedly from the STM32 board and displayed in the serial terminal on Ubuntu.
+
+## Testing Environment
+
+- Operating System: Ubuntu Linux
+- Serial Device: `/dev/ttyUSB0`
+- Terminal: Minicom
+- Baud Rate: 115200
+
+## Current Status
+
+- [x] STM32CubeIDE project configuration
+- [x] USART1 configuration
+- [x] ST-LINK programming and debugging
+- [x] UART TX communication
+- [x
